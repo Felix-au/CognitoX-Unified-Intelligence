@@ -484,7 +484,7 @@ Ensure the image is loaded locally. Client-side canvas operations (like Sobel an
 **Felix-au** (Harshit Soni)
 
 - 🔗 GitHub: [github.com/Felix-au](https://github.com/Felix-au)
-- 📧 Email: [harshit.soni.23cse@bmu.edu.in](mailto:harshit.soni.23cse@bmu.edu.in)
+- 📧 Email: [felixaugum@gmail.com](mailto:felixaugum@gmail.com)
 
 ---
 
