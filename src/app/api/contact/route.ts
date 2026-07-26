@@ -74,6 +74,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         from: "CognitoX Support <cognitox@felixau.in>",
         to: email,
+        reply_to: "cognitox@felixau.in",
         subject: "We received your message - CognitoX Support",
         html: `
           <div style="font-family: sans-serif; padding: 20px; color: #111; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px;">
