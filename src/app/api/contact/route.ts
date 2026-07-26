@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "CognitoX Workspace <contact@felix-au.me>",
+        from: "CognitoX Workspace <cognitox@felixau.in>",
         to: "felixaugum@gmail.com",
         reply_to: email,
         subject: `CognitoX: New Inquiry from ${name}`,
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: "CognitoX Support <contact@felix-au.me>",
+        from: "CognitoX Support <cognitox@felixau.in>",
         to: email,
         subject: "We received your message - CognitoX Support",
         html: `
