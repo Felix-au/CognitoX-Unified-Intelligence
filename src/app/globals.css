@@ -294,3 +294,28 @@ a {
 .no-transitions * {
   transition: none !important;
 }
+
+/* Global Custom Cursor Support Rules (loaded synchronously to prevent cursor flash on reload) */
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active body,
+  html.custom-cursor-active a,
+  html.custom-cursor-active button,
+  html.custom-cursor-active [role="button"],
+  html.custom-cursor-active select,
+  html.custom-cursor-active label,
+  html.custom-cursor-active input[type="submit"],
+  html.custom-cursor-active .shortcut-card,
+  html.custom-cursor-active .file-chip {
+    cursor: none !important;
+  }
+  
+  html.custom-cursor-active input[type="text"],
+  html.custom-cursor-active input[type="email"],
+  html.custom-cursor-active input[type="password"],
+  html.custom-cursor-active input[type="search"],
+  html.custom-cursor-active textarea,
+  html.custom-cursor-active [contenteditable] {
+    cursor: text !important;
+  }
+}
