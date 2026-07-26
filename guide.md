@@ -112,22 +112,22 @@ Here is a checklist of critical files and directories mapping out the codebase s
 
 | File / Folder | Purpose |
 |---|---|
-| [`prisma/schema.prisma`](file:///c:/Users/Felix/Desktop/CognitoX/prisma/schema.prisma) | Database schema defining User, Conversation, and Chat models. |
-| [`prisma/seed.ts`](file:///c:/Users/Felix/Desktop/CognitoX/prisma/seed.ts) | Database seeder scripts to populate baseline workspace data. |
-| [`src/app/page.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/app/page.tsx) | Landing Page housing the login panel, theme settings, and 3D visual CSS engine. |
-| [`src/app/layout.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/app/layout.tsx) | Global layout template setting up Firebase clients and forcing dark theme. |
-| [`src/app/globals.css`](file:///c:/Users/Felix/Desktop/CognitoX/src/app/globals.css) | Custom Tailwind stylesheets and design system token variables. |
-| [`src/app/api/chat/`](file:///c:/Users/Felix/Desktop/CognitoX/src/app/api/chat/) | API endpoint handling SSE chunk streaming for standard prompts. |
-| [`src/app/api/tool-chat/`](file:///c:/Users/Felix/Desktop/CognitoX/src/app/api/tool-chat/) | API endpoint handling SSE chunk streaming for notes/video workspace tools. |
-| [`src/components/tool/NotesTool.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/components/tool/NotesTool.tsx) | Notes OCR workspace UI displaying canvas OCR extraction layouts. |
-| [`src/components/tool/YoutubeVideoTool.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/components/tool/YoutubeVideoTool.tsx) | Media transcription workspace UI rendering outlines and video analysis feeds. |
-| [`src/components/tool/DiagramsTool.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/components/tool/DiagramsTool.tsx) | Mermaid Studio editor containing render hooks and compilation syntax error banners. |
-| [`src/components/tool/ImageFilterTool.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/components/tool/ImageFilterTool.tsx) | Image filter workspace offering client-side Sobel/Canny shaders on canvas. |
-| [`src/components/MermaidChart.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/components/MermaidChart.tsx) | Exception catcher for Mermaid compilation that parses syntax error line numbers. |
-| [`src/lib/firebase-client.ts`](file:///c:/Users/Felix/Desktop/CognitoX/src/lib/firebase-client.ts) | Client-side Firebase instance configurations. |
-| [`src/lib/auto-search.ts`](file:///c:/Users/Felix/Desktop/CognitoX/src/lib/auto-search.ts) | Web-scraper fallback script using DuckDuckGo HTML parser. |
-| [`src/lib/files.ts`](file:///c:/Users/Felix/Desktop/CognitoX/src/lib/files.ts) | PDF file screenshot renderer using pdf-to-png-converter. |
-| [`src/providers/ToastProvider.tsx`](file:///c:/Users/Felix/Desktop/CognitoX/src/providers/ToastProvider.tsx) | Toast notification container for auth warnings and workspace sync logs. |
+| [`prisma/schema.prisma`](./prisma/schema.prisma) | Database schema defining User, Conversation, and Chat models. |
+| [`prisma/seed.ts`](./prisma/seed.ts) | Database seeder scripts to populate baseline workspace data. |
+| [`src/app/page.tsx`](./src/app/page.tsx) | Landing Page housing the login panel, theme settings, and 3D visual CSS engine. |
+| [`src/app/layout.tsx`](./src/app/layout.tsx) | Global layout template setting up Firebase clients and forcing dark theme. |
+| [`src/app/globals.css`](./src/app/globals.css) | Custom Tailwind stylesheets and design system token variables. |
+| [`src/app/api/chat/`](./src/app/api/chat/) | API endpoint handling SSE chunk streaming for standard prompts. |
+| [`src/app/api/tool-chat/`](./src/app/api/tool-chat/) | API endpoint handling SSE chunk streaming for notes/video workspace tools. |
+| [`src/components/tool/NotesTool.tsx`](./src/components/tool/NotesTool.tsx) | Notes OCR workspace UI displaying canvas OCR extraction layouts. |
+| [`src/components/tool/YoutubeVideoTool.tsx`](./src/components/tool/YoutubeVideoTool.tsx) | Media transcription workspace UI rendering outlines and video analysis feeds. |
+| [`src/components/tool/DiagramsTool.tsx`](./src/components/tool/DiagramsTool.tsx) | Mermaid Studio editor containing render hooks and compilation syntax error banners. |
+| [`src/components/tool/ImageFilterTool.tsx`](./src/components/tool/ImageFilterTool.tsx) | Image filter workspace offering client-side Sobel/Canny shaders on canvas. |
+| [`src/components/MermaidChart.tsx`](./src/components/MermaidChart.tsx) | Exception catcher for Mermaid compilation that parses syntax error line numbers. |
+| [`src/lib/firebase-client.ts`](./src/lib/firebase-client.ts) | Client-side Firebase instance configurations. |
+| [`src/lib/auto-search.ts`](./src/lib/auto-search.ts) | Web-scraper fallback script using DuckDuckGo HTML parser. |
+| [`src/lib/files.ts`](./src/lib/files.ts) | PDF file screenshot renderer using pdf-to-png-converter. |
+| [`src/providers/ToastProvider.tsx`](./src/providers/ToastProvider.tsx) | Toast notification container for auth warnings and workspace sync logs. |
 
 ---
 
