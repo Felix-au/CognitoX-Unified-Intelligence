@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /chatbot/c/
+Disallow: /chatbot/t/
 
 Sitemap: https://cognitox.felixau.in/sitemap.xml

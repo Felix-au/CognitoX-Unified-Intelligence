@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/providers/ToastProvider";
-import { Sparkles, Terminal, FileText, Youtube, Image as ImageIcon, Chrome, Sun, Moon } from "lucide-react";
+import { Terminal, FileText, Youtube, Image as ImageIcon, Sun, Moon } from "lucide-react";
+import Image from "next/image";
 import { auth, googleProvider } from "@/lib/firebase-client";
 import {
   signInWithEmailAndPassword,
@@ -232,6 +233,9 @@ export default function LandingPage() {
 
   // Interactive Neural Mesh particle simulation
   useEffect(() => {
+    // Respect prefers-reduced-motion: skip heavy canvas animation for accessibility
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -681,7 +685,14 @@ export default function LandingPage() {
           {/* Left Side: Branding & Features */}
           <div className="branding-section">
             <header className="landing-brand-header">
-              <img src="/logo.png" width="48" height="48" alt="CognitoX Logo" className="logo-icon" />
+              <Image
+                src="/logo.png"
+                width={120}
+                height={120}
+                alt="CognitoX Logo"
+                className="logo-icon"
+                priority
+              />
               <h1 className="hero-title">
                 Unified Intelligence across <br />
                 <span className="gradient-text">Web, Media, Notes &amp; Visuals</span>
@@ -733,25 +744,29 @@ export default function LandingPage() {
 
               <form onSubmit={handleEmailAuth} className="auth-form">
                 <div className="form-group">
-                  <label>Email Address</label>
+                  <label htmlFor="auth-email">Email Address</label>
                   <input
+                    id="auth-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="user@example.com"
                     className="input-field"
+                    autoComplete="email"
                     required
                   />
                 </div>
 
                 <div className="form-group">
-                  <label>Password</label>
+                  <label htmlFor="auth-password">Password</label>
                   <input
+                    id="auth-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
                     className="input-field"
+                    autoComplete={authMode === "login" ? "current-password" : "new-password"}
                     required
                   />
                 </div>
@@ -787,17 +802,25 @@ export default function LandingPage() {
               <div className="auth-toggle">
                 {authMode === "login" ? (
                   <p>
-                    Don't have an account?{" "}
-                    <span onClick={() => setAuthMode("signup")} className="toggle-link">
+                    Don&apos;t have an account?{" "}
+                    <button
+                      type="button"
+                      onClick={() => setAuthMode("signup")}
+                      className="toggle-link"
+                    >
                       Sign Up
-                    </span>
+                    </button>
                   </p>
                 ) : (
                   <p>
                     Already have an account?{" "}
-                    <span onClick={() => setAuthMode("login")} className="toggle-link">
+                    <button
+                      type="button"
+                      onClick={() => setAuthMode("login")}
+                      className="toggle-link"
+                    >
                       Log In
-                    </span>
+                    </button>
                   </p>
                 )}
               </div>
@@ -833,25 +856,29 @@ export default function LandingPage() {
               .filter((item) => item.tags.includes(selectedFaqCategory))
               .map((item, index) => {
                 const isOpen = activeFaq === index;
+                const headerId = `faq-header-${index}`;
+                const contentId = `faq-answer-${index}`;
                 return (
                   <div key={index} className={`accordion-item ${isOpen ? 'active' : ''}`}>
                     <button
+                      id={headerId}
                       onClick={() => setActiveFaq(isOpen ? null : index)}
                       className="accordion-header"
                       type="button"
                       aria-expanded={isOpen}
-                      aria-controls={`faq-answer-${index}`}
+                      aria-controls={contentId}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span className="star-prefix">✦</span>
+                        <span className="star-prefix" aria-hidden="true">✦</span>
                         <span>{item.question}</span>
                       </span>
-                      <span className="accordion-icon">{isOpen ? "−" : "+"}</span>
+                      <span className="accordion-icon" aria-hidden="true">{isOpen ? "−" : "+"}</span>
                     </button>
                     <div
-                      id={`faq-answer-${index}`}
+                      id={contentId}
                       className="accordion-content"
                       role="region"
+                      aria-labelledby={headerId}
                       aria-hidden={!isOpen}
                     >
                       <p>{item.answer}</p>
@@ -887,32 +914,37 @@ export default function LandingPage() {
 
           <form onSubmit={handleContactSubmit} className="contact-form">
             <div className="form-group">
-              <label>Name</label>
+              <label htmlFor="contact-name">Name</label>
               <input
+                id="contact-name"
                 type="text"
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
                 placeholder="Your Name"
                 className="input-field"
+                autoComplete="name"
                 required
               />
             </div>
 
             <div className="form-group">
-              <label>Email Address</label>
+              <label htmlFor="contact-email">Email Address</label>
               <input
+                id="contact-email"
                 type="email"
                 value={contactEmail}
                 onChange={(e) => setContactEmail(e.target.value)}
                 placeholder="your.email@example.com"
                 className="input-field"
+                autoComplete="email"
                 required
               />
             </div>
 
             <div className="form-group">
-              <label>Message</label>
+              <label htmlFor="contact-message">Message</label>
               <textarea
+                id="contact-message"
                 value={contactMessage}
                 onChange={(e) => setContactMessage(e.target.value)}
                 placeholder="How can we help you?"
@@ -1662,6 +1694,14 @@ export default function LandingPage() {
           background: var(--glass-bg);
           border: 1px solid var(--border-color);
           color: var(--text-secondary);
+        }
+        .input-field:focus {
+          border-color: var(--accent-primary);
+          box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+        .input-field:focus-visible {
+          outline: 2px solid var(--accent-primary);
+          outline-offset: 2px;
         }
         .faq-category-btn:hover {
           color: var(--text-primary);

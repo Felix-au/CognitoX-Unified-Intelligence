@@ -13,7 +13,7 @@ export default function ChatbotDashboard() {
   const { showToast } = useToast();
 
   useEffect(() => {
-    document.title = "Dashboard | CognitoX";
+    // Session check is handled by the layout redirect
   }, []);
 
   const handleQuickLaunch = async (variant: string, promptText?: string) => {
@@ -60,7 +60,14 @@ export default function ChatbotDashboard() {
 
         <div className="shortcuts-grid">
           {/* Notes OCR */}
-          <div className="shortcut-card glass-card" onClick={() => handleQuickLaunch("notes_tool")}>
+          <div
+            className="shortcut-card glass-card"
+            onClick={() => handleQuickLaunch("notes_tool")}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleQuickLaunch("notes_tool"); } }}
+            aria-label="Open Smart Notes OCR tool"
+          >
             <div className="card-header">
               <FileText className="card-icon text-indigo" />
               <h3>Smart Notes OCR</h3>
@@ -73,7 +80,14 @@ export default function ChatbotDashboard() {
           </div>
 
           {/* YouTube Video */}
-          <div className="shortcut-card glass-card" onClick={() => handleQuickLaunch("youtube_tool")}>
+          <div
+            className="shortcut-card glass-card"
+            onClick={() => handleQuickLaunch("youtube_tool")}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleQuickLaunch("youtube_tool"); } }}
+            aria-label="Open YouTube Media Analyzer tool"
+          >
             <div className="card-header">
               <Youtube className="card-icon text-cyan" />
               <h3>YouTube Media Analyzer</h3>
@@ -86,7 +100,14 @@ export default function ChatbotDashboard() {
           </div>
 
           {/* Diagram Studio */}
-          <div className="shortcut-card glass-card" onClick={() => handleQuickLaunch("diagram_tool")}>
+          <div
+            className="shortcut-card glass-card"
+            onClick={() => handleQuickLaunch("diagram_tool")}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleQuickLaunch("diagram_tool"); } }}
+            aria-label="Open Diagram Studio tool"
+          >
             <div className="card-header">
               <Terminal className="card-icon text-green" />
               <h3>Diagram Studio</h3>
@@ -99,7 +120,14 @@ export default function ChatbotDashboard() {
           </div>
 
           {/* Image Filter Studio */}
-          <div className="shortcut-card glass-card" onClick={() => handleQuickLaunch("image_filter_tool")}>
+          <div
+            className="shortcut-card glass-card"
+            onClick={() => handleQuickLaunch("image_filter_tool")}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleQuickLaunch("image_filter_tool"); } }}
+            aria-label="Open Image Filter Studio tool"
+          >
             <div className="card-header">
               <Image className="card-icon text-purple" />
               <h3>Image Filter Studio</h3>
