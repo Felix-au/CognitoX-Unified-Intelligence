@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "CognitoX: Unified Intelligence Workspace & AI Chatbot",
     description: "A premium unified cognitive workspace and AI chatbot powered by notes OCR, YouTube media analysis, Mermaid diagrams generation, and client-side image filter editing.",
-    url: "https://cognitox.vercel.app",
+    url: "https://cognitox.felixau.in",
     siteName: "CognitoX",
     images: [
       {

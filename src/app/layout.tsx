@@ -34,10 +34,14 @@ export const metadata = {
     "Next.js AI Workspace"
   ],
   authors: [{ name: "CognitoX Team" }],
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
   openGraph: {
     title: "CognitoX: Unified Intelligence Workspace & AI Chatbot",
     description: "A premium unified cognitive workspace and AI chatbot powered by notes OCR, YouTube media analysis, Mermaid diagrams generation, and client-side image filter editing.",
-    url: "https://cognitox.vercel.app",
+    url: "https://cognitox.felixau.in",
     siteName: "CognitoX",
     images: [
       {
@@ -101,8 +105,8 @@ export default function RootLayout({
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": "CognitoX",
-            "url": "https://cognitox.vercel.app",
-            "logo": "https://cognitox.vercel.app/logo.png",
+            "url": "https://cognitox.felixau.in",
+            "logo": "https://cognitox.felixau.in/logo.png",
             "description": "CognitoX provides a unified cognitive AI chatbot workspace with OCR, diagram compiling, media transcription, and image filters."
           }
         ]) }} />

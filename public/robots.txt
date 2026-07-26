@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://cognitox.vercel.app/sitemap.xml
+Sitemap: https://cognitox.felixau.in/sitemap.xml

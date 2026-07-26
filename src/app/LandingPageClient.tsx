@@ -606,6 +606,7 @@ export default function LandingPage() {
         onClick={toggleTheme}
         className="theme-toggle-btn glass-panel"
         title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
+        aria-label={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}
       >
         {theme === "light" ? <Moon className="theme-toggle-icon" /> : <Sun className="theme-toggle-icon" />}
       </button>
@@ -621,6 +622,7 @@ export default function LandingPage() {
             setActiveSection("hero-section");
           }}
           title="Branding & Login"
+          aria-label="Navigate to Branding & Login section"
         ></a>
         <a
           href="#faq-section"
@@ -631,6 +633,7 @@ export default function LandingPage() {
             setActiveSection("faq-section");
           }}
           title="Frequently Asked Questions"
+          aria-label="Navigate to Frequently Asked Questions section"
         ></a>
         <a
           href="#contact-section"
@@ -641,6 +644,7 @@ export default function LandingPage() {
             setActiveSection("contact-section");
           }}
           title="Contact Developer"
+          aria-label="Navigate to Contact Developer section"
         ></a>
       </div>
 
@@ -835,6 +839,8 @@ export default function LandingPage() {
                       onClick={() => setActiveFaq(isOpen ? null : index)}
                       className="accordion-header"
                       type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-answer-${index}`}
                     >
                       <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <span className="star-prefix">✦</span>
@@ -842,7 +848,12 @@ export default function LandingPage() {
                       </span>
                       <span className="accordion-icon">{isOpen ? "−" : "+"}</span>
                     </button>
-                    <div className="accordion-content">
+                    <div
+                      id={`faq-answer-${index}`}
+                      className="accordion-content"
+                      role="region"
+                      aria-hidden={!isOpen}
+                    >
                       <p>{item.answer}</p>
                     </div>
                   </div>
