@@ -249,7 +249,8 @@ export default function LandingPage() {
     canvas.width = W;
     canvas.height = H;
 
-    const NODE_COUNT = 72;
+    const isDesktopWidth = window.innerWidth >= 968;
+    const NODE_COUNT = isDesktopWidth ? Math.floor(72 * 1.5) : 72; // 1.5x increase for desktop (108 nodes)
     const CONNECT_DIST = 140;
     const MOUSE_REVEAL_RADIUS = 195;
     const MIN_SPEED = 0.3;
