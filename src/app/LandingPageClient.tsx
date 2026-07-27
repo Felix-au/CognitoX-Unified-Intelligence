@@ -39,6 +39,8 @@ export default function LandingPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouseRef = useRef({ x: -9999, y: -9999 });
   const themeRef = useRef<"light" | "dark">("dark");
+  const lastClickTimeRef = useRef<number>(0);
+  const isPointerStateRef = useRef<boolean>(false);
 
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -280,11 +282,32 @@ export default function LandingPage() {
         mouseRef.current = { x: -9999, y: -9999 };
       }
     };
-    const onLeave = () => { mouseRef.current = { x: -9999, y: -9999 }; };
+    const onLeave = () => {
+      mouseRef.current = { x: -9999, y: -9999 };
+      isPointerStateRef.current = false;
+    };
+    const onMouseDown = () => {
+      lastClickTimeRef.current = performance.now();
+    };
+    const onMouseOver = (e: MouseEvent) => {
+      if (window.innerWidth >= 968) {
+        const target = e.target as HTMLElement;
+        if (target) {
+          const interactiveEl = target.closest<HTMLElement>(
+            'a, button, [role="button"], input[type="submit"], select, .shortcut-card, .file-chip, .btn-primary, .btn-secondary, .btn-toolbar, .mode-toggle button, .brand-logo, .tab-btn, .file-chip-remove'
+          );
+          isPointerStateRef.current = !!interactiveEl;
+        }
+      } else {
+        isPointerStateRef.current = false;
+      }
+    };
 
     window.addEventListener("resize", onResize);
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseleave", onLeave);
+    window.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseover", onMouseOver);
 
     let lastTime = performance.now();
     const fps = 30;
@@ -369,6 +392,10 @@ export default function LandingPage() {
         }
       }
 
+      const clickElapsed = now - lastClickTimeRef.current;
+      const pulseDuration = 350; // Match cursor click ripple animation duration
+      const clickActive = clickElapsed < pulseDuration;
+
       // Mouse-reveal pass — draw glowing lines from cursor to nearby nodes
       // Nodes never move toward cursor; only lines are revealed
       if (mx > -100) {
@@ -378,17 +405,24 @@ export default function LandingPage() {
           const rd = Math.sqrt(rdx * rdx + rdy * rdy);
           if (rd < MOUSE_REVEAL_RADIUS) {
             const a = 1 - rd / MOUSE_REVEAL_RADIUS;
-            if (isDark) {
-              ctx.shadowBlur = 8;
-              ctx.shadowColor = `rgba(6,182,212,${a * 0.55})`;
-              ctx.strokeStyle = `rgba(6,182,212,${a * 0.6})`;
-              ctx.lineWidth = 1.0;
-            } else {
-              ctx.shadowBlur = 8;
-              ctx.shadowColor = `rgba(6,182,212,${a * 0.55})`;
-              ctx.strokeStyle = `rgba(6,182,212,${a * 0.6})`;
-              ctx.lineWidth = 1.0;
+            
+            // Pulse connecting lines while cursor is in pointer/hover state
+            let currentLineWidth = 1.0;
+            let currentAlpha = a * 0.6;
+            let currentShadowBlur = 8;
+            
+            if (isPointerStateRef.current) {
+              const pulse = Math.sin(now * 0.01) * 0.5 + 0.5; // 0 to 1 cycle
+              currentLineWidth = 1.0 + 1.5 * pulse; // pulses between 1.0 and 2.5
+              currentAlpha = (a * 0.4) + (a * 0.6 * pulse); // pulses opacity
+              currentShadowBlur = 6 + 10 * pulse;
             }
+
+            ctx.shadowBlur = currentShadowBlur;
+            ctx.shadowColor = `rgba(6,182,212,${currentAlpha * 0.9})`;
+            ctx.strokeStyle = `rgba(6,182,212,${currentAlpha})`;
+            ctx.lineWidth = currentLineWidth;
+            
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(mx, my);
@@ -400,18 +434,31 @@ export default function LandingPage() {
 
       // Draw nodes
       for (const n of nodes) {
-        if (isDark) {
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = "rgba(6,182,212,0.65)";
-          ctx.fillStyle = "rgba(6,182,212,0.88)";
-        } else {
-          // Light mode: same cyan as dark
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = "rgba(6,182,212,0.65)";
-          ctx.fillStyle = "rgba(6,182,212,0.88)";
+        let radius = n.r;
+        let shadowBlur = 10;
+        let shadowColor = "rgba(6,182,212,0.65)";
+        
+        // Check if this node is currently directly connected to the cursor
+        const dx = mx - n.x;
+        const dy = my - n.y;
+        const rd = Math.sqrt(dx * dx + dy * dy);
+        const isConnected = mx > -100 && rd < MOUSE_REVEAL_RADIUS;
+        
+        // Pulse stars that are connected to the cursor when click triggers
+        if (isConnected && clickActive) {
+          const progress = clickElapsed / pulseDuration; // 0 to 1
+          const scale = 1 + 1.2 * Math.sin(progress * Math.PI); // scale multiplier peaks at 2.2x
+          radius *= scale;
+          shadowBlur = 10 + 15 * Math.sin(progress * Math.PI);
+          shadowColor = `rgba(6,182,212,${0.65 + 0.35 * Math.sin(progress * Math.PI)})`;
         }
+
+        ctx.shadowBlur = shadowBlur;
+        ctx.shadowColor = shadowColor;
+        ctx.fillStyle = "rgba(6,182,212,0.88)";
+        
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -424,6 +471,8 @@ export default function LandingPage() {
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mouseover", onMouseOver);
     };
   }, []);
 
